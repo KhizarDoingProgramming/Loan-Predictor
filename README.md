@@ -1,47 +1,44 @@
-# 💸 Loan-Predictor 💸
+# ProgForAi
 
-> **"Financial freedom is the goal, but getting that loan approved is the first quest."** ✨
+A Python learning and machine learning application that predicts loan approval status based on applicant data, built with Python, scikit-learn, and Tkinter.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-FF6F00?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Main Character Energy](https://img.shields.io/badge/Vibes-Main%20Character-pink?style=for-the-badge)
+## Features
+- Loan approval prediction using `RandomForestClassifier`
+- Confidence score, risk level, and income-to-loan ratio calculation
+- Dataset summary inspection from CSV
+- Prediction history logging to JSON
+- Desktop GUI built with Tkinter
 
-## 💅 The Vibe
-Stop stressing about whether the bank is gonna ghost you or not. This **Loan Predictor** uses a high-key powerful `RandomForestClassifier` to check your vibes (and your credit history) to see if you're getting that bag. 💰
+## Python Concepts Demonstrated
+- **Variables, Data Types & Operators**: Applicant attributes, numeric conversions, and financial ratios in `progforai/models.py`
+- **Conditionals & Loops**: Input validation, risk-level classification, CSV row scanning, and missing-value imputation
+- **Lists & Dictionaries**: Category-to-number mappings, feature dictionaries, and prediction history lists
+- **Functions & Modules**: Modular package layout under `progforai/`
+- **OOP / Classes**: `LoanApplicant`, `PredictionResult`, and `LoanPredictorModel`
+- **File Handling, CSV & JSON**: Reading `data/loan_data.csv` with `csv.DictReader` and saving/loading `data/prediction_history.json` with `json`
+- **Exception Handling**: `try/except` blocks for file I/O, CSV parsing, JSON decoding, and input validation
 
-No cap, it's straight-up ML magic. We take your data, run it through the algorithm, and tell you if you're **APPROVED** or **REJECTED** with confidence levels that don't miss. 🎯
+## Project Structure
+```
+.
+├── data/
+│   └── loan_data.csv
+├── progforai/
+│   ├── __init__.py
+│   ├── data_handler.py
+│   ├── gui.py
+│   ├── models.py
+│   └── predictor.py
+├── loan_predictor.py
+└── README.md
+```
 
-## 🚀 Features
-- **Smart Prediction**: Powered by Scikit-learn (RandomForest) because we only use the best. 🌲
-- **Sleek GUI**: Built with Tkinter so you don't have to look at a boring terminal. 🖥️
-- **Instant Feedback**: Get your results faster than a TikTok scroll. 📱
-- **Confidence Meter**: Shows exactly how much the AI believes in your approval. 💯
-
-## 🛠️ Tech Stack (The Receipts)
-- **Python**: The CEO of programming languages. 🐍
-- **Pandas**: Handling data like a pro. 🐼
-- **Scikit-learn**: The brain behind the predictions. 🧠
-- **Tkinter**: Giving the app that aesthetic UI. 🎨
-
-## 📥 Installation & Setup
-1. **Clone the repo** (get that code on your machine):
-   ```bash
-   git clone git@github.com:KhizaeDoingProgramming/Loan-Predictor.git
-   ```
-2. **Install the dependencies** (don't forget your libraries!):
+## Setup & Usage
+1. Install dependencies:
    ```bash
    pip install pandas scikit-learn
    ```
-3. **Run the app** and secure the bag:
+2. Run the application:
    ```bash
    python loan_predictor.py
    ```
-
-## 📸 Sneak Peek
-> *Insert a screenshot here of the GUI being absolute fire.* 🔥
-
-## 🤝 Contributing
-Wanna help make this even more iconic? Feel free to fork, pull request, or just drop a star if you're feeling the vibe. 🌟
-
----
-**Made with ❤️ and high-key logic by [Khizar](https://github.com/KhizaeDoingProgramming)** 👑
