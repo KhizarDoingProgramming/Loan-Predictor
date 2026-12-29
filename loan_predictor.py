@@ -1,5 +1,3 @@
-"""ProgForAi - Loan Approval Predictor (Beginner-Friendly Version)."""
-
 import csv
 import json
 import os
@@ -11,13 +9,11 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
 
-# Variables & Constants
 APP_NAME = "ProgForAi"
 VERSION = "1.0.0"
 DATA_PATH = "data/loan_data.csv"
 HISTORY_PATH = "data/prediction_history.json"
 
-# Dictionaries: map text choices to numbers for the ML model
 GENDER_MAP = {"Male": 1, "Female": 0}
 MARRIED_MAP = {"Yes": 1, "No": 0}
 EDUCATION_MAP = {"Graduate": 0, "Not Graduate": 1}
@@ -25,7 +21,6 @@ SELF_EMPLOYED_MAP = {"No": 0, "Yes": 1}
 PROPERTY_AREA_MAP = {"Rural": 0, "Semiurban": 1, "Urban": 2}
 
 
-# OOP / Class 1: Represents a loan applicant
 class LoanApplicant:
     def __init__(
         self,
@@ -48,14 +43,12 @@ class LoanApplicant:
         self.self_employed = self_employed
         self.property_area = property_area
 
-        # Data Types: convert inputs to float
         self.applicant_income = float(applicant_income)
         self.coapplicant_income = float(coapplicant_income)
         self.loan_amount = float(loan_amount)
         self.loan_amount_term = float(loan_amount_term)
         self.credit_history = float(credit_history)
 
-        # Conditionals: check for invalid numbers
         if self.applicant_income < 0 or self.coapplicant_income < 0:
             raise ValueError("Income values cannot be negative.")
         if self.loan_amount <= 0:
@@ -66,17 +59,14 @@ class LoanApplicant:
             raise ValueError("Credit history must be 1.0 or 0.0.")
 
     def total_income(self):
-        # Operators: addition
         return self.applicant_income + self.coapplicant_income
 
     def income_to_loan_ratio(self):
-        # Operators: division
         if self.loan_amount <= 0:
             return 0.0
         return self.total_income() / self.loan_amount
 
     def to_feature_dict(self):
-        # Convert dependents like '3+' to integer 3
         if not self.dependents:
             dep_num = 0
         elif self.dependents[0].isdigit():
@@ -115,7 +105,6 @@ class LoanApplicant:
         }
 
 
-# OOP / Class 2: Stores the prediction outcome
 class PredictionResult:
     def __init__(self, applicant, approved, confidence):
         self.applicant = applicant
@@ -123,7 +112,6 @@ class PredictionResult:
         self.confidence = confidence
         self.timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-        # Conditionals: determine risk level
         if self.approved and self.confidence >= 0.75:
             self.risk_level = "Low"
         elif self.approved:
@@ -153,7 +141,6 @@ class PredictionResult:
         }
 
 
-# OOP / Class 3: Machine Learning model wrapper
 class LoanPredictorModel:
     def __init__(self, csv_path=DATA_PATH):
         self.csv_path = csv_path
@@ -164,7 +151,6 @@ class LoanPredictorModel:
     def train(self):
         df = pd.read_csv(self.csv_path)
 
-        # Lists & Loops: fill missing values
         cols_to_fix = [
             "Gender",
             "Married",
@@ -178,7 +164,6 @@ class LoanPredictorModel:
 
         df["LoanAmount"] = df["LoanAmount"].fillna(df["LoanAmount"].median())
 
-        # Encode text columns into numbers
         le = LabelEncoder()
         cat_cols = [
             "Gender",
@@ -208,7 +193,6 @@ class LoanPredictorModel:
         return PredictionResult(applicant, prediction == 1, probability)
 
 
-# Functions & File Handling (CSV)
 def load_dataset_summary(csv_path=DATA_PATH):
     summary = {
         "total_rows": 0,
@@ -217,7 +201,6 @@ def load_dataset_summary(csv_path=DATA_PATH):
         "missing_values": 0,
     }
 
-    # Exception Handling
     try:
         with open(csv_path, mode="r", encoding="utf-8", newline="") as file:
             reader = csv.DictReader(file)
@@ -241,7 +224,6 @@ def load_dataset_summary(csv_path=DATA_PATH):
     return summary
 
 
-# Functions & File Handling (JSON)
 def load_prediction_history(json_path=HISTORY_PATH):
     if not os.path.exists(json_path):
         return []
@@ -262,7 +244,6 @@ def save_prediction_history(record, json_path=HISTORY_PATH):
         json.dump(history, file, indent=2)
 
 
-# Tkinter GUI
 def run_gui():
     predictor = LoanPredictorModel()
 
