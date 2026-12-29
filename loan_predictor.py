@@ -202,7 +202,7 @@ def load_dataset_summary(csv_path=DATA_PATH):
     }
 
     try:
-        with open(csv_path, mode="r", encoding="utf-8", newline="") as file:
+        with open(csv_path, "r") as file:
             reader = csv.DictReader(file)
             for row in reader:
                 summary["total_rows"] += 1
@@ -228,7 +228,7 @@ def load_prediction_history(json_path=HISTORY_PATH):
     if not os.path.exists(json_path):
         return []
     try:
-        with open(json_path, mode="r", encoding="utf-8") as file:
+        with open(json_path, "r") as file:
             data = json.load(file)
             return data if isinstance(data, list) else []
     except (json.JSONDecodeError, OSError):
@@ -239,8 +239,7 @@ def save_prediction_history(record, json_path=HISTORY_PATH):
     history = load_prediction_history(json_path)
     history.append(record)
 
-    os.makedirs(os.path.dirname(json_path), exist_ok=True)
-    with open(json_path, mode="w", encoding="utf-8") as file:
+    with open(json_path, "w") as file:
         json.dump(history, file, indent=2)
 
 
